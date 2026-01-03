@@ -14,7 +14,7 @@
                 <th>AGE</th>
                 <th>DOB</th>
                 <th>PLACE</th>
-                <th>EMAIL</th>
+            
                 <th>PHONENO</th>
                 <th>ACTION</th>
 
@@ -23,26 +23,32 @@
             </tr>
         </thead>
         <tbody>
+        
+
+
+            {% for i in key %}
             <tr>
-                <td>1</td><td>shukoor</td><td>25</td>
-                <td>09/09/2000</td>
-                <td>calicut</td>
-                <td>shukoor9@gmail.com</td><td>9990123456</td>
-                <td><button>approve</button><button>reject</button></td>
+                <td>{{ forloop.counter}}</td>
+                <td>{{ i.Username }}</td>
+                <td>{{ i.Age }}</td>
+                <td>{{ i.Dob }}</td>
+                <td>{{ i.Place }}</td>
+                <td>{{ i.Phoneno }}</td>
+                
+                <td>
+                    {% if i.Login_id.Usertype == "USER" %}
+                    <a href="/rejectuser/{{i.id}}"><button>reject</button></a>
+                    {% elif i.Login_id.Usertype == "rejected" %}
+                   <a href="/acceptuser/{{i.id}}"><button>approve</button></a> 
+                    {% else %}
+                    <a href="/acceptuser/{{i.id}}"><button>approve</button></a> 
+                    <a href="/rejectuser/{{i.id}}"><button>reject</button></a>
+
+                    {% endif %}
+
+                    </td>
             </tr>
-            <tr>
-                <td>2</td><td>aleena</td><td>24</td>
-                <td>09/09/2001</td>
-                <td>calicut</td>
-                <td>aleena9@gmail.com</td><td>8880123456</td>
-                <td><button>approve</button><button>reject</button></td>
-            </tr>
-            <tr>
-                <td>3</td><td>raju</td><td>23</td>
-                <td>09/09/2002</td>
-                <td>calicut</td>
-                <td>boogyraju@gmail.com</td><td>7770123456</td>
-                <td><button>approve</button><button>reject</button></td></tr>
+            {% endfor %}
         </tbody>
     </table>
     </center>

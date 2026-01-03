@@ -10,20 +10,26 @@
          <thead>
             <tr>
                 <th>NAME</th>
+                <th>DATE</th>
                 <th>COMPLAINT</th>
                 <th>REPLY</th>
             </tr>
-         </thead>
-         <tbody>
+      {% for i in complaint %}
             <tr>
-                <td>shukoor</td>
-                <td>too slow</td>
+                <td>{{ i.USER_ID.Username}}</td>
+                <td>{{ i.date}}</td>
+                <td>{{ i.Complaint }}</td>
+                {% if i.Reply %}
+                <td>{{ i.Reply }} </td>
+                 {% else %}
+                 <td><form action="/ReplyView/{{i.id}}"method="post">
+                    {% csrf_token %}
+                <textarea id="Reply" name="Reply"placeholder="type your reply here..."></textarea>
+                <button> Send Reply</button> 
+                 </form></td>
+                 {% endif %}
             </tr>
-        
-            <tr>
-               <td>aleena</td>
-               <td>too many ad</td>
-            </tr>
+            {% endfor %}
 
              </tbody>
     </table>

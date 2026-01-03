@@ -13,17 +13,15 @@
                 <th>FEEDBACK</th>
                 <th>RATING</th>
             </tr>
-            </thead>
-            <tbody>
+        
+                {% for i in feedback %}
                 <tr>
-                     <td>aleena</td>
-                     <td>superrrrr</td>
+                    <td>{{i.USER_ID.Username}}</td>
+                     <td>{{i.Feedback}} </td>
+                     <td>{{ i.Rating}}</td>
 
                 </tr>
-                <tr>
-                    <td>raju</td>
-                    <td>amazing</td>
-                </tr>
+                {% endfor %}
             </tbody>
              </table>
     </center>

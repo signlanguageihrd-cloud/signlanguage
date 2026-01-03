@@ -20,7 +20,7 @@ from django.urls import path
 from signapp.views import *
 
 urlpatterns = [
-    path('login',LoginPage.as_view(),name='login'),
+    path('',LoginPage.as_view(),name='login'),
 
     # //////////////////////////////// ADMIN //////////////////////////
     path('ViewUser',User.as_view(),name='ViewUser'),
@@ -28,9 +28,16 @@ urlpatterns = [
     path('viewcomplaint',ViewComplaint.as_view(),name='viewcomplaint'),
     path('adminhome',Adminhome.as_view(),name='adminhome'),
     # /////////////////////////////////////// USER /////////////////////////////////////
-    path('registration',Registration.as_view(),name='registration'),
+    path('registration/', registration.as_view(), name='registration'),
+
     path('send_complaint',Sendcomplaint.as_view(),name='send_complaint'),
     path('send_feedback',Sendfeedback.as_view(),name='send_feedback'),
     path('userhome',Userhome.as_view(),name='userhome'),
+    path('ReplyView/<int:id>',ReplyView.as_view(),name='ReplyView'),
+    path('acceptuser/<int:id>',acceptuser.as_view(),name='acceptuser'),
+     path('rejectuser/<int:id>',rejectuser.as_view(),name='rejectuser'),
+    path('Viewcomplaints',Userviewcomplant.as_view(),name='Viewcomplaints'),
+    # path('complaintView/<int:id>',complaintView.as_view(),name='complaintView'),
+
     
 ]

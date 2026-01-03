@@ -4,23 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+.loginform{
+    background-color: red;
+    padding: 20px ;
+    border-radius: 20px;
+    box-shadow: 0px 0px 10px 1px black;
+}
+body{
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to left,red,blue
+    );
+}
+label{
+    color: aliceblue;
+}
+h1{
+    color: aliceblue;
+}
+.input1{
+    padding: 10px;
+    border-radius: 5px;
+     border: none;
+}
+input:focus{
+    outline: none;
+}
+#btn{
+    display: block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: none;
+    font-size: medium;
+    font-weight: bold;
+    color: red;
+}
+a{
+    
+    color: white;
+    text-decoration: none;
+}
+    </style>
 </head>
 <body> <center>
      
-<form action="" method="post">
+<form action="" method="post" class="loginform">
+    <h1>LOGIN</h1>
     <div class="login-box">
         <div class="row">
-            <label>Username</label>
-            <input type="text" name="username">
+            <label>Username : </label>
+            <input type="text" name="username" class="input1">
         </div> <br>
 
         <div class="row">
-            <label>Password</label>
-            <input type="password" name="password">
+            <label>Password : </label>
+            <input type="password" name="password" class="input1">
         </div>
         <br>
 
-        <button type="submit">Login</button>
+        <button type="submit" id="btn">Login</button>
+        <a href="/registration">Create Account</a>
     </div>
 </form>
 </body>

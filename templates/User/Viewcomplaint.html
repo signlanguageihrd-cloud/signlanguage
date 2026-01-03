@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body> <center>
+    <table border="1" cellpadding="10" cellspacing="0">
+         <thead>
+            <tr>
+                <th>NAME</th>
+                <th>COMPLAINT</th>
+                <th>DATE</th>
+                <th>REPLY</th>
+
+            </tr>
+      {% for i in complaint %}
+            <tr>
+                <td>{{ i.USER_ID.Username}}</td>
+                <td>{{ i.Complaint}}</td>
+                <td>{{ i.date}}</td>
+              <td>{{i.Reply}}</td>
+              
+             </tbody>
+             </tr>
+             {% endfor %}
+    </table>
+    </center>
+</body>
+</html>
+                 

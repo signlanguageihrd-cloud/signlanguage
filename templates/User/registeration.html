@@ -5,33 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
-<body> <center>
+<body>
+    <form method="post"> 
+        {% csrf_token %}<center>
     <div class="form-box">
 
         <div class="row">
             <label>Name</label>
-            <input type="text">
+            <input type="text"  name="Username">
         </div> <br>
 
         <div class="row">
             <label>Age</label>
-            <input type="number">
+            <input type="number" name="Age">
         </div><br>
 
         <div class="row">
             <label>DOB</label>
-            <input type="date">
+            <input type="date" name="Dob">
         </div>
 <br>
         <div class="row">
-            <label>Address</label>
-            <input type="text">
+            <label>Email</label>
+            <input type="text" name="EMail">
         </div>
 <br>
-        <button class="btn">Submit</button>
+        <div class="row">
+            <label>Place</label>
+            <input type="text" name="Place">
+        </div>
+<br>
+ <div class="row">
+            <label>Phoneno</label>
+            <input type="text" name="Phoneno">
+        </div>
+ <div class="row">
+            <label>password</label>
+            <input type="text" name="password">
+        </div>
+<input type="submit" value="Register">
 
     </div>
-
+</form>
 </body>
 </html>
 

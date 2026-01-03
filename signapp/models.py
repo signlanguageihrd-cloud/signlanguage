@@ -10,16 +10,16 @@ class UserTable(models.Model):
     Username =  models.CharField(max_length=100,blank=True, null=True)
     EMail =  models.CharField(max_length=100,blank=True, null=True)
     Age = models.IntegerField(null=True,blank=True)
-    Dob =  models.IntegerField(null=True,blank=True)
+    Dob =  models.DateField(null=True,blank=True)
     Place =  models.CharField(max_length=100,blank=True, null=True)
     Phoneno = models.BigIntegerField(null=True,blank=True)
-class Complaint (models.Model):
-    login_id  =  models.ForeignKey(UserTable,on_delete=models.CASCADE,null=True,blank=True)
+class ComplaintTable (models.Model):
+    USER_ID=  models.ForeignKey(UserTable,on_delete=models.CASCADE,null=True,blank=True)  
     date = models.DateTimeField(null=True,blank=True,auto_now_add=True)
     Complaint = models.CharField(max_length=100,blank=True, null=True)
     Reply = models.CharField(max_length=100,blank=True, null=True)
-class Feedback (models.Model):
-    login_id  =  models.ForeignKey(UserTable,on_delete=models.CASCADE,null=True,blank=True)
+class FeedbackTable (models.Model):
+    USER_ID=  models.ForeignKey(UserTable,on_delete=models.CASCADE,null=True,blank=True)  
     date = models.DateField(null=True,blank=True,auto_now_add=True)
     Feedback = models.CharField(max_length=100,blank=True, null=True)
     Rating = models.FloatField(null=True,blank=True)
